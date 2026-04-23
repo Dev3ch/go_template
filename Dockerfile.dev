@@ -1,0 +1,18 @@
+# Imagen de desarrollo con hot reload (air).
+# Se monta el código desde el host via volumes en docker-compose.yml.
+FROM golang:1.23-alpine
+
+RUN apk --no-cache add ca-certificates git
+
+# Instalar air para hot reload
+RUN go install github.com/air-verse/air@latest
+
+WORKDIR /app
+
+# Dependencias — se cachean si go.mod no cambió
+COPY go.mod go.sum* ./
+RUN go mod download || true
+
+EXPOSE 8080
+
+CMD ["air", "-c", ".air.toml"]

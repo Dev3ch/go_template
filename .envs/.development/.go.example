@@ -1,0 +1,6 @@
+# Development/staging — NO commitear con valores reales
+PORT=8080
+APP_ENV=development
+REDIS_URL=redis://elasticache-dev:6379/0
+JWT_SECRET=MUST_MATCH_DJANGO_SIMPLE_JWT_SECRET
+ALLOWED_ORIGINS=https://dev.yourdomain.com

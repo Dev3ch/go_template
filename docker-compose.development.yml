@@ -1,0 +1,12 @@
+version: "3.9"
+
+# Development/staging: usa imagen del ECR, variables de staging.
+
+services:
+  go-ws:
+    image: ${ECR_REGISTRY}/go-ws:${IMAGE_TAG}
+    env_file:
+      - .envs/.development/.go
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

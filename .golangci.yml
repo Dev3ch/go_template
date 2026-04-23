@@ -1,0 +1,29 @@
+linters:
+  enable:
+    - errcheck       # detecta errores no verificados
+    - gosimple       # sugiere simplificaciones
+    - govet          # errores comunes del compilador
+    - ineffassign    # asignaciones que nunca se usan
+    - staticcheck    # análisis estático avanzado
+    - unused         # código no usado
+    - gofmt          # formato estándar de Go
+    - goimports      # orden de imports
+    - misspell       # errores ortográficos en comentarios
+    - godot          # los comentarios deben terminar en punto
+    - noctx          # detecta HTTP requests sin context
+    - bodyclose      # detecta response bodies no cerrados
+
+linters-settings:
+  gofmt:
+    simplify: true
+  goimports:
+    local-prefixes: github.com/dev3ch/go-ws-template
+
+issues:
+  exclude-rules:
+    - path: _test\.go
+      linters:
+        - errcheck
+
+run:
+  timeout: 5m

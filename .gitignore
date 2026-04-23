@@ -1,0 +1,16 @@
+# Build
+tmp/
+server
+
+# Entornos con secretos reales
+.envs/.development/.go
+.envs/.production/.go
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+*.swp

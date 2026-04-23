@@ -1,0 +1,6 @@
+# Production — NUNCA commitear
+PORT=8080
+APP_ENV=production
+REDIS_URL=redis://elasticache-prod:6379/0
+JWT_SECRET=MUST_MATCH_DJANGO_SIMPLE_JWT_SECRET
+ALLOWED_ORIGINS=https://yourdomain.com

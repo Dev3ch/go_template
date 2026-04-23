@@ -1,0 +1,36 @@
+version: "3.9"
+
+# Local: Go se conecta a la red externa del docker-compose de Django.
+# NO incluye postgres — Django es el único dueño de la base de datos.
+
+services:
+  go-ws:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: go-ws-template_local
+    ports:
+      - "8080:8080"
+    env_file:
+      - .envs/.local/.go
+    depends_on:
+      - redis
+    networks:
+      - project_network
+    volumes:
+      - .:/app
+      - go_mod_cache:/go/pkg/mod
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - project_network
+
+volumes:
+  go_mod_cache:
+
+networks:
+  project_network:
+    external: true  # Red creada por el docker-compose de Django
